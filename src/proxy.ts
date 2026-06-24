@@ -8,7 +8,7 @@ export default createMiddleware({
   defaultLocale: 'en'
 });
 
-console.log("Middleware loaded!");
+console.log("Proxy loaded!");
 
 export const config = {
   // Ignora i file interni di Next.js e i file statici

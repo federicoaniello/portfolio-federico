@@ -36,14 +36,14 @@ export default function ContactForm() {
   };
 
   return (
-    <section id="contact" className="relative py-24 bg-gray-900 border-t border-gray-800">
+    <section id="contact" className="relative py-24 bg-gray-50 dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800 transition-colors duration-300">
       <div className="absolute right-0 bottom-0 w-96 h-96 bg-blue-600 rounded-full mix-blend-multiply filter blur-[120px] opacity-20 pointer-events-none"></div>
 
       <div className="container mx-auto px-6 relative z-10">
         <h2 className="text-4xl md:text-5xl font-extrabold text-center text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-400 mb-4 drop-shadow-sm">{t('title')}</h2>
-        <p className="text-center text-gray-400 max-w-2xl mx-auto mb-16 text-lg">{t('description')}</p>
+        <p className="text-center text-gray-600 dark:text-gray-400 max-w-2xl mx-auto mb-16 text-lg">{t('description')}</p>
 
-        <form onSubmit={handleSubmit} className="max-w-xl mx-auto bg-gray-800/40 backdrop-blur-xl p-8 rounded-3xl border border-gray-700/50 shadow-2xl">
+        <form onSubmit={handleSubmit} className="max-w-xl mx-auto bg-white/80 dark:bg-gray-800/40 backdrop-blur-xl p-8 rounded-3xl border border-gray-200 dark:border-gray-700/50 shadow-2xl transition-colors duration-300">
           <div className="mb-6">
             <input
               type="text"
@@ -52,7 +52,7 @@ export default function ContactForm() {
               onChange={(e) => setName(e.target.value)}
               placeholder={t('name_placeholder')}
               required
-              className="w-full px-5 py-4 bg-gray-900/50 text-white border border-gray-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-400 transition-all placeholder-gray-500"
+              className="w-full px-5 py-4 bg-gray-100 dark:bg-gray-900/50 text-gray-900 dark:text-white border border-gray-300 dark:border-gray-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-400 transition-all placeholder-gray-500"
             />
           </div>
           <div className="mb-6">
@@ -63,7 +63,7 @@ export default function ContactForm() {
               onChange={(e) => setEmail(e.target.value)}
               placeholder={t('email_placeholder')}
               required
-              className="w-full px-5 py-4 bg-gray-900/50 text-white border border-gray-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-400 transition-all placeholder-gray-500"
+              className="w-full px-5 py-4 bg-gray-100 dark:bg-gray-900/50 text-gray-900 dark:text-white border border-gray-300 dark:border-gray-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-400 transition-all placeholder-gray-500"
             />
           </div>
           <div className="mb-8">
@@ -74,7 +74,7 @@ export default function ContactForm() {
               onChange={(e) => setMessage(e.target.value)}
               placeholder={t('message_placeholder')}
               required
-              className="w-full px-5 py-4 bg-gray-900/50 text-white border border-gray-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-400 transition-all placeholder-gray-500 resize-none"
+              className="w-full px-5 py-4 bg-gray-100 dark:bg-gray-900/50 text-gray-900 dark:text-white border border-gray-300 dark:border-gray-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-400 transition-all placeholder-gray-500 resize-none"
             ></textarea>
           </div>
           <div className="text-center">
@@ -89,13 +89,13 @@ export default function ContactForm() {
         </form>
 
         {status === 'success' && (
-          <div className="max-w-xl mx-auto mt-8 p-4 bg-emerald-900/30 border border-emerald-500/30 rounded-xl text-center">
-            <p className="text-emerald-400 font-medium">{t('success_message')}</p>
+          <div className="max-w-xl mx-auto mt-8 p-4 bg-emerald-100 dark:bg-emerald-900/30 border border-emerald-300 dark:border-emerald-500/30 rounded-xl text-center">
+            <p className="text-emerald-700 dark:text-emerald-400 font-medium">{t('success_message')}</p>
           </div>
         )}
         {status === 'error' && (
-          <div className="max-w-xl mx-auto mt-8 p-4 bg-red-900/30 border border-red-500/30 rounded-xl text-center">
-            <p className="text-red-400 font-medium">{t('error_message')}</p>
+          <div className="max-w-xl mx-auto mt-8 p-4 bg-red-100 dark:bg-red-900/30 border border-red-300 dark:border-red-500/30 rounded-xl text-center">
+            <p className="text-red-700 dark:text-red-400 font-medium">{t('error_message')}</p>
           </div>
         )}
       </div>

@@ -19,7 +19,7 @@ export default function Skills() {
   const t = useTranslations('Skills');
 
   return (
-    <section id="skills" className="relative py-24 bg-gray-900 border-t border-gray-800">
+    <section id="skills" className="relative py-24 bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800 transition-colors duration-300">
       <div className="absolute left-0 top-1/2 -ml-20 -mt-20 w-80 h-80 bg-emerald-600 rounded-full mix-blend-multiply filter blur-[100px] opacity-20 pointer-events-none"></div>
       <div className="container mx-auto px-6 relative z-10">
         <h2 className="text-4xl md:text-5xl font-extrabold text-center text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400 mb-16 drop-shadow-sm">
@@ -29,7 +29,7 @@ export default function Skills() {
           {skills.map((skill) => (
             <div
               key={skill.name}
-              className="group flex flex-col items-center p-6 bg-gray-800/30 backdrop-blur-md rounded-2xl border border-gray-700/50 justify-center transition-all duration-300 transform hover:-translate-y-2 hover:bg-gray-800/80 shadow-lg hover:shadow-emerald-500/20 cursor-pointer"
+              className="group flex flex-col items-center p-6 bg-white dark:bg-gray-800/30 backdrop-blur-md rounded-2xl border border-gray-200 dark:border-gray-700/50 justify-center transition-all duration-300 transform hover:-translate-y-2 hover:bg-gray-50 dark:hover:bg-gray-800/80 shadow-lg hover:shadow-emerald-500/20 cursor-pointer"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -37,7 +37,7 @@ export default function Skills() {
                 alt={`${skill.name} logo`}
                 className="h-14 w-14 mb-4 filter drop-shadow-md group-hover:scale-110 transition-transform duration-300"
               />
-              <span className="text-gray-300 font-semibold tracking-wide group-hover:text-emerald-400 transition-colors duration-300">
+              <span className="text-gray-700 dark:text-gray-300 font-semibold tracking-wide group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors duration-300">
                 {skill.name}
               </span>
             </div>
