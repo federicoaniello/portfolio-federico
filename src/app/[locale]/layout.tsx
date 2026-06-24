@@ -19,6 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     zh: "Federico Aniello 的个人作品集。专注于 React 和 Next.js 的前端开发人员。"
   };
 
+
   const description = descriptions[locale] || descriptions.en;
 
   return {
@@ -44,6 +45,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
         'zh-CN': '/zh',
         'x-default': '/en',
       },
+    },
+    verification: {
+      google: 'uEjIBlpo5lvCiu6s-qsqyYCN80SbM9ALpSdcWmMImqs',
     },
     openGraph: {
       title,
