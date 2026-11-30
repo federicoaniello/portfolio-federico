@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Federico Aniello — portfolio
 
-## Getting Started
+Personal portfolio built with Next.js (App Router), Tailwind CSS v4, next-intl and three.js.
+Five languages: English, Italian, German, Russian, Chinese.
 
-First, run the development server:
+The centrepiece is a **3D car configurator** (the fictional *FA-01 Berlinetta*). There are no imported
+models or textures: every surface is generated in code.
+
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build
+npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Environment variables
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The contact form sends mail through [Resend](https://resend.com). Set these in `.env.local`
+(or in your hosting provider's settings):
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable | Purpose |
+| --- | --- |
+| `RESEND_API_KEY` | Resend API key |
+| `FORM_EMAIL_TO` | Address that receives the messages |
 
-## Learn More
+Both are read when a message is sent, so `next build` works without them.
 
-To learn more about Next.js, take a look at the following resources:
+## Project layout
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+messages/                 translations (en, it, de, ru, zh) — all UI text lives here
+src/i18n/                 next-intl routing + request config
+src/app/[locale]/         layout (fonts, metadata, JSON-LD) and the single page
+src/components/           Header, Hero, About, Skills, ContactForm, Footer
+src/components/configurator/
+                          the purchase box: controls, price/spec summary, viewport
+src/components/car/       the 3D model (see below)
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### The 3D model
 
-## Deploy on Vercel
+| File | What it does |
+| --- | --- |
+| `body.ts` | Lower body and greenhouse as lofts of closed splines (side profile + plan view tables, monotone-cubic interpolated). Wheel arches and the cockpit pocket are boolean-subtracted with `three-bvh-csg`. |
+| `wheels.ts` | Tyre (grooved lathe profile), barrel, four rim designs, brake disc, caliper. |
+| `aero.ts` | Ducktail, GT wing, race wing, sport/track front splitters, canards, diffuser. |
+| `decals.ts`, `textures.ts` | Intakes, lamps, vents and shut lines are drawn on canvases and projected onto the finished body with `DecalGeometry`. |
+| `Car.tsx` | Assembles everything; paint finish/colour/stripes are eased every frame (stripes are a small shader patch). |
+| `CarStage.tsx` | Canvas, procedural studio lighting (no HDR download), turntable, camera presets. |
+| `Blueprint.tsx` | The hero drawing: station sections and buttock lines with hidden-line removal. |
+| `config.ts` | Options, prices, the indicative performance model and URL encoding. |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The configuration is stored in the URL (`?cfg=…`), so a build can be shared. Everything in the car code
+is deterministic and runs on the client only; the canvases mount lazily when they approach the viewport and
+stop rendering when off-screen.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Notes
+
+- Prices and performance figures belong to a fictional car. Nothing is sold and no payment is taken.
+- Fonts: Sofia Sans Extra Condensed, Onest, Martian Mono (all with Cyrillic), loaded with `next/font`.

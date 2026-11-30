@@ -3,14 +3,18 @@ import { Resend } from 'resend';
 import React from 'react';
 import EmailTemplate from '@/components/EmailTemplate';
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-const emailTo = process.env.FORM_EMAIL_TO;
-
 export async function POST(request: Request) {
   try {
+    // Read the secrets per request (not at import time) so `next build` works without them.
+    const apiKey = process.env.RESEND_API_KEY;
+    const emailTo = process.env.FORM_EMAIL_TO;
+    if (!apiKey) {
+      throw new Error('RESEND_API_KEY environment variable is not set.');
+    }
     if (!emailTo) {
       throw new Error('FORM_EMAIL_TO environment variable is not set.');
     }
+    const resend = new Resend(apiKey);
 
     const { name, email, message } = await request.json();
 

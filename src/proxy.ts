@@ -1,16 +1,9 @@
 import createMiddleware from 'next-intl/middleware';
+import { routing } from './i18n/routing';
 
-export default createMiddleware({
-  // La lista delle lingue supportate dal tuo sito
-  locales: ['en', 'it', 'de', 'ru', 'zh'],
-
-  // La lingua di default se l'utente non ne ha una preferita
-  defaultLocale: 'en'
-});
-
-console.log("Proxy loaded!");
+export default createMiddleware(routing);
 
 export const config = {
-  // Ignora i file interni di Next.js e i file statici
-  matcher: ['/((?!api|_next|_vercel|.*\\..*).*)']
+  // Skip Next.js internals, API routes and static files
+  matcher: ['/((?!api|_next|_vercel|.*\\..*).*)'],
 };

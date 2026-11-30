@@ -1,35 +1,182 @@
 {
-    "Header": {
-        "about": "关于我",
-        "skills": "技能",
-        "contact": "联系方式"
+  "Header": {
+    "about": "关于我",
+    "skills": "技能",
+    "contact": "联系方式",
+    "configurator": "配置器",
+    "menu": "菜单",
+    "language": "语言",
+    "theme": "切换主题",
+    "skip": "跳到内容"
+  },
+  "Hero": {
+    "subtitle": "前端开发工程师",
+    "description": "我致力于构建美观且功能强大的 Web 体验。在这一领域拥有超过 4 年的经验，我擅长创建现代、响应式和以用户为中心的 Web 应用程序。",
+    "contact_button": "联系我",
+    "availability": "可承接新项目",
+    "configure_button": "配置汽车",
+    "caption": "图 01 — FA-01 型线图。由代码生成，实时绘制。",
+    "length": "长度",
+    "width": "宽度",
+    "height": "高度",
+    "wheelbase": "轴距"
+  },
+  "About": {
+    "title": "关于我",
+    "paragraph1": "我是一名充满热情的前端开发人员，非常注重创建优雅且高效的用户界面。我的 Web 开发之旅始于 4 年多前，从那时起，我一直致力于学习和掌握现代 Web 技术。",
+    "paragraph2": "我在基于组件的框架方面拥有丰富的经验，包括 3 年的 Vue 经验和 2 年的 Angular 经验。这些背景使我对状态管理、组件架构和构建可扩展应用程序有了深刻的理解。",
+    "paragraph3": "我喜欢解决复杂的问题并将想法变为现实。我总是渴望迎接新的挑战，并与团队合作构建令人惊叹的产品。",
+    "facts_title": "概览",
+    "fact_role": "职位",
+    "fact_experience": "经验",
+    "fact_experience_value": "4 年以上",
+    "fact_vue": "Vue",
+    "fact_angular": "Angular",
+    "years_3": "3 年",
+    "years_2": "2 年",
+    "fact_focus": "专注",
+    "fact_focus_value": "组件架构、状态管理、可扩展应用"
+  },
+  "Skills": {
+    "title": "我的技能",
+    "group_frameworks": "框架",
+    "group_languages": "语言",
+    "group_tooling": "工具与样式",
+    "years_3": "3 年",
+    "years_2": "2 年"
+  },
+  "Contact": {
+    "title": "联系我",
+    "description": "有项目想法或者只是想打个招呼？请填写下方的表格，我会尽快回复您。",
+    "name_placeholder": "你的名字",
+    "email_placeholder": "你的邮箱",
+    "message_placeholder": "你的留言",
+    "submit_button": "发送消息",
+    "success_message": "消息发送成功！",
+    "error_message": "出现了一些问题，请重试。",
+    "sending": "发送中…",
+    "elsewhere": "其他渠道"
+  },
+  "Footer": {
+    "copyright": "版权所有。",
+    "built_with": "基于 Next.js 与 three.js 构建",
+    "top": "回到顶部"
+  },
+  "Configurator": {
+    "kicker": "项目 01",
+    "title": "打造你的 FA-01",
+    "intro": "一辆虚构的中置发动机跑车，完全由代码建模：没有导入任何素材，每一个曲面都由 three.js 中的曲线生成。随意更改配置，价格会实时更新。",
+    "hint": "拖动旋转",
+    "loading": "正在生成几何体…",
+    "no_webgl": "你的浏览器不支持 WebGL，因此无法显示 3D 视图。下方的配置功能仍可使用。",
+    "viewport_label": "FA-01 交互式 3D 模型",
+    "tagline": "中置发动机 · 后轮驱动",
+    "views": {
+      "hero": "3/4",
+      "front": "前",
+      "side": "侧",
+      "rear": "后",
+      "wheel": "轮毂",
+      "wing": "尾翼"
     },
-    "Hero": {
-        "title": "你好，我是 Federico Aniello",
-        "subtitle": "前端开发工程师",
-        "description": "我致力于构建美观且功能强大的 Web 体验。在这一领域拥有超过 4 年的经验，我擅长创建现代、响应式和以用户为中心的 Web 应用程序。",
-        "contact_button": "联系我"
+    "groups": {
+      "paint": "车漆",
+      "finish": "表面处理",
+      "stripe": "车身条纹",
+      "stripeColor": "条纹颜色",
+      "wheel": "轮毂",
+      "rim": "轮毂颜色",
+      "caliper": "刹车卡钳",
+      "front": "前保险杠",
+      "wing": "尾翼"
     },
-    "About": {
-        "title": "关于我",
-        "paragraph1": "我是一名充满热情的前端开发人员，非常注重创建优雅且高效的用户界面。我的 Web 开发之旅始于 4 年多前，从那时起，我一直致力于学习和掌握现代 Web 技术。",
-        "paragraph2": "我在基于组件的框架方面拥有丰富的经验，包括 3 年的 Vue 经验和 2 年的 Angular 经验。这些背景使我对状态管理、组件架构和构建可扩展应用程序有了深刻的理解。",
-        "paragraph3": "我喜欢解决复杂的问题并将想法变为现实。我总是渴望迎接新的挑战，并与团队合作构建令人惊叹的产品。"
+    "sections": {
+      "exterior": "车身",
+      "wheels": "轮毂与制动",
+      "aero": "空气动力学"
     },
-    "Skills": {
-        "title": "我的技能"
+    "options": {
+      "paint": {
+        "rosso": "Rosso",
+        "giallo": "Giallo",
+        "arancio": "Arancio",
+        "blu": "Blu Notte",
+        "verde": "Verde Corsa",
+        "argento": "Argento",
+        "bianco": "Bianco",
+        "nero": "Nero"
+      },
+      "finish": {
+        "gloss": "亮光",
+        "metallic": "金属漆",
+        "matte": "哑光"
+      },
+      "stripe": {
+        "none": "无",
+        "single": "单条",
+        "dual": "双条"
+      },
+      "stripeColor": {
+        "white": "白色",
+        "black": "黑色"
+      },
+      "wheel": {
+        "star": "Y 型辐条",
+        "twin": "双辐条",
+        "mesh": "交叉网状",
+        "aero": "空力盘"
+      },
+      "rim": {
+        "silver": "银色",
+        "graphite": "石墨灰",
+        "black": "亮黑",
+        "bronze": "青铜"
+      },
+      "caliper": {
+        "red": "红色",
+        "yellow": "黄色",
+        "blue": "蓝色",
+        "graphite": "石墨灰"
+      },
+      "front": {
+        "standard": "标准",
+        "sport": "运动分流器",
+        "track": "赛道分流器 + 小翼"
+      },
+      "wing": {
+        "none": "无尾翼",
+        "ducktail": "鸭尾",
+        "gt": "GT 尾翼",
+        "race": "赛车尾翼"
+      }
     },
-    "Contact": {
-        "title": "联系我",
-        "description": "有项目想法或者只是想打个招呼？请填写下方的表格，我会尽快回复您。",
-        "name_placeholder": "你的名字",
-        "email_placeholder": "你的邮箱",
-        "message_placeholder": "你的留言",
-        "submit_button": "发送消息",
-        "success_message": "消息发送成功！",
-        "error_message": "出现了一些问题，请重试。"
+    "summary": "你的配置",
+    "base": "基础价格",
+    "options_total": "选装",
+    "total": "总计",
+    "included": "已含",
+    "from": "起",
+    "specs": {
+      "zero_hundred": "0–100 km/h",
+      "top_speed": "最高时速",
+      "downforce": "250 km/h 下压力",
+      "weight": "重量"
     },
-    "Footer": {
-        "copyright": "版权所有。"
-    }
+    "units": {
+      "kmh": "km/h",
+      "kg": "kg",
+      "s": "秒"
+    },
+    "spec_note": "虚构车辆的参考数据。",
+    "reserve": "预订此配置",
+    "reserved_title": "配置已保存",
+    "reserved_text": "这只是作品集演示：没有扣款，也没有真实订单。你可以分享链接，或告诉我你需要什么样的配置器。",
+    "copy_link": "复制链接",
+    "link_copied": "链接已复制",
+    "reset": "重置",
+    "discuss": "聊聊项目",
+    "close": "关闭",
+    "demo_note": "演示。虚构车辆，不收取任何付款。",
+    "code": "配置代码"
+  }
 }

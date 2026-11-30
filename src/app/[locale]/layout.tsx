@@ -1,10 +1,26 @@
-import type { Metadata } from "next";
-import { Inter } from "next/font/google";
-import { NextIntlClientProvider } from 'next-intl';
-import { getMessages } from 'next-intl/server';
-import Script from 'next/script';
+import type { Metadata, Viewport } from "next";
+import { Onest, Martian_Mono, Sofia_Sans_Extra_Condensed } from "next/font/google";
+import { notFound } from 'next/navigation';
+import { hasLocale, NextIntlClientProvider } from 'next-intl';
+import { getMessages, setRequestLocale } from 'next-intl/server';
 import { ThemeProvider } from '@/components/ThemeProvider';
-const inter = Inter({ subsets: ["latin"] });
+import { routing } from '@/i18n/routing';
+
+// Display: very condensed grotesque with Cyrillic. Body: Onest. Labels/figures: Martian Mono.
+const display = Sofia_Sans_Extra_Condensed({ subsets: ['latin', 'latin-ext', 'cyrillic'], variable: '--f-display', display: 'swap' });
+const body = Onest({ subsets: ['latin', 'latin-ext', 'cyrillic'], variable: '--f-body', display: 'swap' });
+const mono = Martian_Mono({ subsets: ['latin', 'latin-ext', 'cyrillic'], variable: '--f-mono', display: 'swap' });
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#e9e6de' },
+    { media: '(prefers-color-scheme: dark)', color: '#0e0e0d' },
+  ],
+};
+
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
 
 const baseUrl = "https://portfoliofedericoaniello.netlify.app";
 
@@ -85,6 +101,8 @@ export default async function LocaleLayout({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) notFound();
+  setRequestLocale(locale);
   const messages = await getMessages({ locale });
 
   const jsonLd = {
@@ -101,16 +119,14 @@ export default async function LocaleLayout({
   };
 
   return (
-    <html lang={locale} suppressHydrationWarning>
-      <head>
-        <Script
-          id="json-ld"
+    <html lang={locale} className={`${display.variable} ${body.variable} ${mono.variable}`} suppressHydrationWarning>
+      <body className="font-sans antialiased">
+        <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          // '<' is escaped so the JSON can never close the script element
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
         />
-      </head>
-      <body className={`${inter.className} bg-white dark:bg-gray-900 text-gray-900 dark:text-white antialiased transition-colors duration-300`}>
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <NextIntlClientProvider messages={messages}>
             {children}
           </NextIntlClientProvider>

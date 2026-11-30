@@ -2,22 +2,48 @@
   "Header": {
     "about": "Chi Sono",
     "skills": "Competenze",
-    "contact": "Contatti"
+    "contact": "Contatti",
+    "configurator": "Configuratore",
+    "menu": "Menu",
+    "language": "Lingua",
+    "theme": "Cambia tema",
+    "skip": "Vai al contenuto"
   },
   "Hero": {
-    "title": "Ciao, sono Federico Aniello",
     "subtitle": "Sviluppatore Front-end",
     "description": "Costruisco esperienze web funzionali e di grande impatto visivo. Con oltre 4 anni nel settore, sono specializzato nella creazione di applicazioni web moderne, responsive e incentrate sull'utente.",
-    "contact_button": "Contattami"
+    "contact_button": "Contattami",
+    "availability": "Disponibile per nuove opportunità",
+    "configure_button": "Configura l'auto",
+    "caption": "Fig. 01 — Piano delle linee della FA-01. Generato nel codice, disegnato dal vivo.",
+    "length": "Lunghezza",
+    "width": "Larghezza",
+    "height": "Altezza",
+    "wheelbase": "Passo"
   },
   "About": {
     "title": "Chi Sono",
     "paragraph1": "Sono uno sviluppatore front-end appassionato con un forte focus sulla creazione di interfacce utente eleganti ed efficaci. Il mio percorso nello sviluppo web è iniziato più di 4 anni fa e da allora mi sono dedicato all'apprendimento e alla padronanza delle moderne tecnologie web.",
     "paragraph2": "Ho una vasta esperienza con i framework basati su componenti, inclusi 3 anni di lavoro con Vue e 2 anni con Angular. Questo background mi ha permesso di acquisire una profonda comprensione della gestione dello stato, dell'architettura a componenti e della creazione di applicazioni scalabili.",
-    "paragraph3": "Mi piace risolvere problemi complessi e trasformare le idee in realtà. Sono sempre desideroso di affrontare nuove sfide e collaborare con i team per costruire prodotti straordinari."
+    "paragraph3": "Mi piace risolvere problemi complessi e trasformare le idee in realtà. Sono sempre desideroso di affrontare nuove sfide e collaborare con i team per costruire prodotti straordinari.",
+    "facts_title": "In breve",
+    "fact_role": "Ruolo",
+    "fact_experience": "Esperienza",
+    "fact_experience_value": "Oltre 4 anni",
+    "fact_vue": "Vue",
+    "fact_angular": "Angular",
+    "years_3": "3 anni",
+    "years_2": "2 anni",
+    "fact_focus": "Focus",
+    "fact_focus_value": "Architettura a componenti, gestione dello stato, applicazioni scalabili"
   },
   "Skills": {
-    "title": "Le Mie Competenze"
+    "title": "Le Mie Competenze",
+    "group_frameworks": "Framework",
+    "group_languages": "Linguaggi",
+    "group_tooling": "Strumenti e stile",
+    "years_3": "3 anni",
+    "years_2": "2 anni"
   },
   "Contact": {
     "title": "Contattami",
@@ -27,9 +53,130 @@
     "message_placeholder": "Il Tuo Messaggio",
     "submit_button": "Invia Messaggio",
     "success_message": "Messaggio inviato con successo!",
-    "error_message": "Qualcosa è andato storto. Per favore, riprova."
+    "error_message": "Qualcosa è andato storto. Per favore, riprova.",
+    "sending": "Invio in corso…",
+    "elsewhere": "Altrove"
   },
   "Footer": {
-    "copyright": "Tutti i diritti riservati."
+    "copyright": "Tutti i diritti riservati.",
+    "built_with": "Realizzato con Next.js e three.js",
+    "top": "Torna su"
+  },
+  "Configurator": {
+    "kicker": "Progetto 01",
+    "title": "Costruisci la FA-01",
+    "intro": "Una coupé di fantasia a motore centrale, modellata interamente in codice: nessun asset importato, ogni superficie nasce da curve in three.js. Cambia qualsiasi cosa e il prezzo si aggiorna.",
+    "hint": "Trascina per ruotare",
+    "loading": "Generazione della geometria…",
+    "no_webgl": "Il browser non supporta WebGL, quindi la vista 3D non è disponibile. La configurazione qui sotto funziona comunque.",
+    "viewport_label": "Modello 3D interattivo della FA-01",
+    "tagline": "Motore centrale · trazione posteriore",
+    "views": {
+      "hero": "3/4",
+      "front": "Anteriore",
+      "side": "Laterale",
+      "rear": "Posteriore",
+      "wheel": "Ruota",
+      "wing": "Alettone"
+    },
+    "groups": {
+      "paint": "Vernice",
+      "finish": "Finitura",
+      "stripe": "Strisce",
+      "stripeColor": "Colore strisce",
+      "wheel": "Cerchi",
+      "rim": "Finitura cerchi",
+      "caliper": "Pinze freno",
+      "front": "Paraurti anteriore",
+      "wing": "Alettone posteriore"
+    },
+    "sections": {
+      "exterior": "Carrozzeria",
+      "wheels": "Ruote e freni",
+      "aero": "Aerodinamica"
+    },
+    "options": {
+      "paint": {
+        "rosso": "Rosso",
+        "giallo": "Giallo",
+        "arancio": "Arancio",
+        "blu": "Blu Notte",
+        "verde": "Verde Corsa",
+        "argento": "Argento",
+        "bianco": "Bianco",
+        "nero": "Nero"
+      },
+      "finish": {
+        "gloss": "Lucida",
+        "metallic": "Metallizzata",
+        "matte": "Opaca"
+      },
+      "stripe": {
+        "none": "Nessuna",
+        "single": "Singola",
+        "dual": "Doppia"
+      },
+      "stripeColor": {
+        "white": "Bianco",
+        "black": "Nero"
+      },
+      "wheel": {
+        "star": "A Y",
+        "twin": "Doppio raggio",
+        "mesh": "Mesh incrociato",
+        "aero": "Disco aero"
+      },
+      "rim": {
+        "silver": "Argento",
+        "graphite": "Grafite",
+        "black": "Nero lucido",
+        "bronze": "Bronzo"
+      },
+      "caliper": {
+        "red": "Rosse",
+        "yellow": "Gialle",
+        "blue": "Blu",
+        "graphite": "Grafite"
+      },
+      "front": {
+        "standard": "Di serie",
+        "sport": "Splitter sport",
+        "track": "Splitter pista + canard"
+      },
+      "wing": {
+        "none": "Senza alettone",
+        "ducktail": "Lip a coda d’anatra",
+        "gt": "Alettone GT",
+        "race": "Alettone racing"
+      }
+    },
+    "summary": "La tua configurazione",
+    "base": "Prezzo base",
+    "options_total": "Optional",
+    "total": "Totale",
+    "included": "Incluso",
+    "from": "Da",
+    "specs": {
+      "zero_hundred": "0–100 km/h",
+      "top_speed": "Velocità massima",
+      "downforce": "Carico aerodinamico a 250 km/h",
+      "weight": "Peso"
+    },
+    "units": {
+      "kmh": "km/h",
+      "kg": "kg",
+      "s": "s"
+    },
+    "spec_note": "Valori indicativi per un’auto di fantasia.",
+    "reserve": "Riserva questa configurazione",
+    "reserved_title": "Configurazione salvata",
+    "reserved_text": "È una demo di portfolio: nessun addebito e nessun ordine reale. Condividi il link oppure raccontami quale configuratore ti serve.",
+    "copy_link": "Copia link",
+    "link_copied": "Link copiato",
+    "reset": "Ripristina",
+    "discuss": "Parliamo di un progetto",
+    "close": "Chiudi",
+    "demo_note": "Demo. Veicolo di fantasia, nessun pagamento.",
+    "code": "Codice configurazione"
   }
 }

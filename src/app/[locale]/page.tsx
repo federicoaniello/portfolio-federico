@@ -1,19 +1,23 @@
+import About from '@/components/About';
+import ContactForm from '@/components/ContactForm';
+import Configurator from '@/components/configurator/Configurator';
+import Footer from '@/components/Footer';
 import Header from '@/components/Header';
 import Hero from '@/components/Hero';
-import About from '@/components/About';
 import Skills from '@/components/Skills';
-import ContactForm from '@/components/ContactForm';
-import Footer from '@/components/Footer';
 
 export default function Home() {
   return (
-    <main className="flex flex-col min-h-screen">
+    <>
       <Header />
-      <Hero />
-      <About />
-      <Skills />
-      <ContactForm />
+      <main id="main">
+        <Hero />
+        <Configurator />
+        <About />
+        <Skills />
+        <ContactForm />
+      </main>
       <Footer />
-    </main>
+    </>
   );
 }

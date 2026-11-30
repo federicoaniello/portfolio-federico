@@ -2,22 +2,48 @@
   "Header": {
     "about": "About",
     "skills": "Skills",
-    "contact": "Contact"
+    "contact": "Contact",
+    "configurator": "Configurator",
+    "menu": "Menu",
+    "language": "Language",
+    "theme": "Toggle theme",
+    "skip": "Skip to content"
   },
   "Hero": {
-    "title": "Hi, I'm Federico Aniello",
     "subtitle": "Front-end Developer",
     "description": "I build beautiful and functional web experiences. With 4+ years in the field, I specialize in creating modern, responsive, and user-centric web applications.",
-    "contact_button": "Get in Touch"
+    "contact_button": "Get in Touch",
+    "availability": "Available for new opportunities",
+    "configure_button": "Configure the build",
+    "caption": "Fig. 01 — Lines plan of the FA-01. Generated in code, drawn live.",
+    "length": "Length",
+    "width": "Width",
+    "height": "Height",
+    "wheelbase": "Wheelbase"
   },
   "About": {
     "title": "About Me",
     "paragraph1": "I am a passionate front-end developer with a strong focus on creating elegant and effective user interfaces. My journey in web development started over 4 years ago, and since then, I've been dedicated to learning and mastering modern web technologies.",
     "paragraph2": "I have extensive experience with component-based frameworks, including 3 years working with Vue and 2 years with Angular. This background has given me a deep understanding of state management, component architecture, and building scalable applications.",
-    "paragraph3": "I thrive on solving complex problems and turning ideas into reality. I'm always eager to take on new challenges and collaborate with teams to build amazing products."
+    "paragraph3": "I thrive on solving complex problems and turning ideas into reality. I'm always eager to take on new challenges and collaborate with teams to build amazing products.",
+    "facts_title": "At a glance",
+    "fact_role": "Role",
+    "fact_experience": "Experience",
+    "fact_experience_value": "4+ years",
+    "fact_vue": "Vue",
+    "fact_angular": "Angular",
+    "years_3": "3 years",
+    "years_2": "2 years",
+    "fact_focus": "Focus",
+    "fact_focus_value": "Component architecture, state management, scalable applications"
   },
   "Skills": {
-    "title": "My Skills"
+    "title": "My Skills",
+    "group_frameworks": "Frameworks",
+    "group_languages": "Languages",
+    "group_tooling": "Tooling & styling",
+    "years_3": "3 years",
+    "years_2": "2 years"
   },
   "Contact": {
     "title": "Contact Me",
@@ -27,9 +53,130 @@
     "message_placeholder": "Your Message",
     "submit_button": "Send Message",
     "success_message": "Message sent successfully!",
-    "error_message": "Something went wrong. Please try again."
+    "error_message": "Something went wrong. Please try again.",
+    "sending": "Sending…",
+    "elsewhere": "Elsewhere"
   },
   "Footer": {
-    "copyright": "All rights reserved."
+    "copyright": "All rights reserved.",
+    "built_with": "Built with Next.js and three.js",
+    "top": "Back to top"
+  },
+  "Configurator": {
+    "kicker": "Project 01",
+    "title": "Build the FA-01",
+    "intro": "A fictional mid-engine coupé, modelled entirely in code: no imported assets, every surface is generated from curves in three.js. Change anything and the price follows.",
+    "hint": "Drag to rotate",
+    "loading": "Generating geometry…",
+    "no_webgl": "Your browser can't run WebGL, so the 3D view is unavailable. The configuration below still works.",
+    "viewport_label": "Interactive 3D model of the FA-01",
+    "tagline": "Mid-engine · rear-wheel drive",
+    "views": {
+      "hero": "3/4",
+      "front": "Front",
+      "side": "Side",
+      "rear": "Rear",
+      "wheel": "Wheel",
+      "wing": "Wing"
+    },
+    "groups": {
+      "paint": "Paint",
+      "finish": "Finish",
+      "stripe": "Stripes",
+      "stripeColor": "Stripe colour",
+      "wheel": "Wheels",
+      "rim": "Rim finish",
+      "caliper": "Brake calipers",
+      "front": "Front bumper",
+      "wing": "Rear wing"
+    },
+    "sections": {
+      "exterior": "Bodywork",
+      "wheels": "Wheels & brakes",
+      "aero": "Aerodynamics"
+    },
+    "options": {
+      "paint": {
+        "rosso": "Rosso",
+        "giallo": "Giallo",
+        "arancio": "Arancio",
+        "blu": "Blu Notte",
+        "verde": "Verde Corsa",
+        "argento": "Argento",
+        "bianco": "Bianco",
+        "nero": "Nero"
+      },
+      "finish": {
+        "gloss": "Gloss",
+        "metallic": "Metallic",
+        "matte": "Matte"
+      },
+      "stripe": {
+        "none": "None",
+        "single": "Single",
+        "dual": "Dual"
+      },
+      "stripeColor": {
+        "white": "White",
+        "black": "Black"
+      },
+      "wheel": {
+        "star": "Y-spoke",
+        "twin": "Twin-spoke",
+        "mesh": "Cross-mesh",
+        "aero": "Aero disc"
+      },
+      "rim": {
+        "silver": "Silver",
+        "graphite": "Graphite",
+        "black": "Gloss black",
+        "bronze": "Bronze"
+      },
+      "caliper": {
+        "red": "Red",
+        "yellow": "Yellow",
+        "blue": "Blue",
+        "graphite": "Graphite"
+      },
+      "front": {
+        "standard": "Standard",
+        "sport": "Sport splitter",
+        "track": "Track splitter + canards"
+      },
+      "wing": {
+        "none": "No wing",
+        "ducktail": "Ducktail lip",
+        "gt": "GT wing",
+        "race": "Race wing"
+      }
+    },
+    "summary": "Your build",
+    "base": "Base price",
+    "options_total": "Options",
+    "total": "Total",
+    "included": "Included",
+    "from": "From",
+    "specs": {
+      "zero_hundred": "0–100 km/h",
+      "top_speed": "Top speed",
+      "downforce": "Downforce at 250 km/h",
+      "weight": "Weight"
+    },
+    "units": {
+      "kmh": "km/h",
+      "kg": "kg",
+      "s": "s"
+    },
+    "spec_note": "Indicative figures for a fictional car.",
+    "reserve": "Reserve this build",
+    "reserved_title": "Build saved",
+    "reserved_text": "This is a portfolio demo: nothing was charged and no order exists. Share the link, or tell me about the configurator you need built.",
+    "copy_link": "Copy link",
+    "link_copied": "Link copied",
+    "reset": "Reset",
+    "discuss": "Discuss a project",
+    "close": "Close",
+    "demo_note": "Demo. Fictional vehicle, no payment is taken.",
+    "code": "Build code"
   }
 }
