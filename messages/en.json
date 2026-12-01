@@ -1,53 +1,244 @@
 {
+  "Common": {
+    "stage": "Stage",
+    "present": "Present"
+  },
   "Header": {
-    "about": "About",
     "skills": "Skills",
+    "experience": "Experience",
+    "demo": "Demo",
+    "about": "About",
     "contact": "Contact",
-    "configurator": "Configurator",
     "menu": "Menu",
     "language": "Language",
     "theme": "Toggle theme",
     "skip": "Skip to content"
   },
   "Hero": {
-    "subtitle": "Front-end Developer",
-    "description": "I build beautiful and functional web experiences. With 4+ years in the field, I specialize in creating modern, responsive, and user-centric web applications.",
-    "contact_button": "Get in Touch",
+    "hud_player": "Player 1",
     "availability": "Available for new opportunities",
-    "configure_button": "Configure the build",
-    "caption": "Fig. 01 — Lines plan of the FA-01. Generated in code, drawn live.",
-    "length": "Length",
-    "width": "Width",
-    "height": "Height",
-    "wheelbase": "Wheelbase"
+    "role": "Senior Frontend Developer",
+    "stack": "Vue.js · TypeScript",
+    "description": "Senior frontend developer with 5+ years building enterprise web apps and e-commerce with Vue.js 3, TypeScript and Angular. Lead frontend developer of 5 products in production at Edilportale. I design modular, testable architectures and ship technology migrations on live codebases.",
+    "cta_skills": "Press start",
+    "cta_demo": "Try the demo",
+    "cta_contact": "Get in touch",
+    "sheet_title": "Character sheet",
+    "sheet_level_value": "5+ yrs",
+    "sheet_class": "Class",
+    "sheet_class_value": "Frontend developer",
+    "sheet_guild": "Guild",
+    "sheet_main": "Main stack",
+    "sheet_skills": "Top skills",
+    "stats": {
+      "years": "years of experience",
+      "products": "products in production",
+      "tests": "unit & component tests (RDI)",
+      "migrations": "migrations on live codebases"
+    }
+  },
+  "Skills": {
+    "kicker": "Skill tree",
+    "title": "Skills",
+    "intro": "The stack I use every day in production, then everything else I work with. Levels and tiers are my own assessment, based on real project use.",
+    "select": "Main stack",
+    "level": "Level",
+    "inventory": "Full inventory",
+    "legend": "Legend",
+    "tier": {
+      "core": "Daily stack",
+      "solid": "Regular use",
+      "basic": "Working knowledge"
+    },
+    "core": {
+      "vue": {
+        "meta": "3+ years",
+        "desc": "Composition API, Pinia, Vue Router. Embeddable libraries, purchase boxes and back-offices in production."
+      },
+      "ts": {
+        "meta": "5+ years",
+        "desc": "Strict mode everywhere: typed services, DI containers and Zod-validated boundaries."
+      },
+      "angular": {
+        "meta": "2 years",
+        "desc": "Angular 8 → 15 upgrade across 7 major releases, plus GSAP and ScrollTrigger animations."
+      },
+      "tailwind": {
+        "meta": "v4",
+        "desc": "Design tokens and a full Bootstrap → Tailwind CSS v4 migration on a production back-office."
+      },
+      "build": {
+        "name": "Vite & build tooling",
+        "meta": "Build",
+        "desc": "Webpack → Vite migrations, Rollup UMD/ESM bundles, Bun as package manager and runtime."
+      },
+      "testing": {
+        "name": "Testing",
+        "meta": "Test-first",
+        "desc": "~270 Vitest tests, ~60 Cypress tests and cross-browser Playwright E2E."
+      },
+      "arch": {
+        "name": "Architecture",
+        "meta": "SOLID",
+        "desc": "Dependency injection, Strategy/Facade/Proxy, micro-frontends and embeddable ESM libraries."
+      },
+      "a11y": {
+        "name": "Accessibility",
+        "meta": "WCAG",
+        "desc": "European Accessibility Act: focus traps, keyboard navigation and ARIA in e-commerce flows."
+      }
+    },
+    "group": {
+      "languages": "Languages",
+      "frameworks": "Frameworks & libraries",
+      "ui": "UI & styling",
+      "build": "Build & tooling",
+      "testing": "Testing",
+      "architecture": "Architecture",
+      "integrations": "Integrations",
+      "tools": "Tools & collaboration"
+    }
+  },
+  "Experience": {
+    "kicker": "Quest log",
+    "title": "Experience",
+    "intro": "Five products in production at Edilportale, after two years building Angular sites for large clients at Exprivia.",
+    "levelups": "Level-ups on live codebases",
+    "levelup_tag": "Level up!",
+    "role_edilportale": "Frontend Developer",
+    "clients": "Clients",
+    "stack": "Stack",
+    "status": {
+      "progress": "In progress",
+      "done": "Completed"
+    },
+    "metrics": {
+      "tests": "tests",
+      "suites": "suites",
+      "e2e": "Cypress tests",
+      "microapps": "micro-apps",
+      "majors": "major releases",
+      "releases": "releases"
+    },
+    "projects": {
+      "rdi": {
+        "tagline": "Embeddable Vue 3 library for information requests",
+        "bullets": [
+          "Designed and built from scratch the library behind every information-request form on Archiproducts and Archipassport: product, brand and multi-product requests, BIM/CAD file downloads and a user area with paginated list, detail and deep links.",
+          "SOLID architecture with a composition root, dependency injection, composable flows and a Strategy pattern for resource loading, shipped as a single ESM bundle that any host page can embed.",
+          "Zod and vee-validate forms with backend error mapping, HTML/URL sanitising and GDPR consent handling.",
+          "Led a test-first refactor: 55 suites and ~270 unit and component tests with Vitest, cross-browser Playwright E2E (Chromium, WebKit, mobile) and MkDocs technical docs."
+        ]
+      },
+      "estore": {
+        "tagline": "Vue 3 purchase box for Archiproducts Store",
+        "bullets": [
+          "Built the new purchase box in Vue 3 and TypeScript, served by an ASP.NET Core Backend-for-Frontend and reusable on external portals.",
+          "Commercial logic: variants and units, VAT and currency pricing, outlet and ambassador prices, energy labels, shipping and pickup, cart, quote requests, Klarna, Expivi 3D configurator, GTM tracking and i18n.",
+          "Moved the build from Webpack to Vite and Bun; added ~60 Cypress component and E2E tests and accessibility requirements (ARIA, focus trap)."
+        ]
+      },
+      "catalog": {
+        "tagline": "Back-office for e-commerce catalogue management",
+        "bullets": [
+          "Created the client structure and led its technical evolution: TypeScript, ESLint, Pinia, a DI container for services and a full move to the Composition API.",
+          "Excel-style product grid for price lists: filters, pagination, import/export, keyboard navigation and virtual scrolling for large datasets.",
+          "Real-time import/export job progress with SignalR, Unleash feature flags and a light/dark theme.",
+          "Webpack → Vite (with ASP.NET Core manifest integration) and Bootstrap → Tailwind CSS v4 with design tokens; Vitest unit tests and Cypress E2E."
+        ]
+      },
+      "store": {
+        "tagline": "B2C e-commerce and seller back-offices",
+        "bullets": [
+          "Rewrote the product-page purchase box from scratch in Vue.js and Vuex, the core of the sales funnel, then evolved it into a modular V2 with centralised API calls in Vuex actions.",
+          "Migrated Razor and jQuery components to Vue by building 9 micro-apps embedded in Razor pages: off-canvas mini-cart, 4-step quote wizard, add to cart, information request, order history with a status stepper.",
+          "Webpack 4 → 5 with async component loading, Yarn → Bun, and Bootstrap 3 → 5 in the Archiseller back-offices.",
+          "Implemented European Accessibility Act requirements (focus trap, keyboard navigation), GTM events and Klarna placements."
+        ]
+      },
+      "expivi": {
+        "tagline": "TypeScript library for the 3D configurator",
+        "bullets": [
+          "Rewrote the bridge between the Expivi 3D configurator and the purchase box: data normalisation, a recursive attribute lookup tree and variant matching, with 3D match checks for combined options and auto-selection of default configurations.",
+          "Cross-window communication between iframes via postMessage; upgraded the toolchain (Rollup 2 → 4, TypeScript 4 → 5.6, RxJS 6 → 7) and maintained releases 4.0 to 4.2.1."
+        ]
+      }
+    },
+    "roles": {
+      "exprivia": {
+        "title": "Frontend Developer",
+        "bullets": [
+          "Built pages and components for Eni Plenitude with Angular and TypeScript, including advanced GSAP and ScrollTrigger animations.",
+          "Upgraded the Mooney S.p.A. website from Angular 8 to Angular 15, handling 7 major releases and their breaking changes.",
+          "Migrated the Mooney mobile app from Ionic 3 to Ionic 6."
+        ]
+      },
+      "internship": {
+        "title": "Web Developer (internship)",
+        "bullets": [
+          "Developed and maintained web pages for Eni Plenitude with Angular."
+        ]
+      }
+    }
+  },
+  "Demo": {
+    "kicker": "Bonus stage",
+    "title": "Demo",
+    "tablist": "Choose a demo",
+    "intro": "Two 3D configurators, generated entirely in code with three.js: no imported models or textures. At Archiproducts I integrate a commercial 3D configurator (Expivi) into the purchase flow; these are the same kind of problem, built from scratch.",
+    "tabs": {
+      "car": {
+        "title": "Supercar FA-01",
+        "desc": "A fictional mid-engine coupé: paint, wheels, aero, live price and performance."
+      },
+      "armor": {
+        "title": "Armour forge",
+        "desc": "A blocky hero with four armour slots, six materials and real in-game stats."
+      }
+    }
   },
   "About": {
-    "title": "About Me",
-    "paragraph1": "I am a passionate front-end developer with a strong focus on creating elegant and effective user interfaces. My journey in web development started over 4 years ago, and since then, I've been dedicated to learning and mastering modern web technologies.",
-    "paragraph2": "I have extensive experience with component-based frameworks, including 3 years working with Vue and 2 years with Angular. This background has given me a deep understanding of state management, component architecture, and building scalable applications.",
-    "paragraph3": "I thrive on solving complex problems and turning ideas into reality. I'm always eager to take on new challenges and collaborate with teams to build amazing products.",
+    "kicker": "Player profile",
+    "title": "About",
+    "paragraph1": "I design modular, testable frontend architectures (SOLID, dependency injection, design patterns) with strict TypeScript and a test-first approach.",
+    "paragraph2": "I carry out technology migrations on production codebases: Webpack → Vite, Bootstrap → Tailwind CSS v4, jQuery/Razor → Vue.js, Angular 8 → 15.",
+    "paragraph3": "Accessibility is part of how I build (WCAG and the European Accessibility Act), and I work AI-assisted day to day with Claude Code.",
     "facts_title": "At a glance",
     "fact_role": "Role",
     "fact_experience": "Experience",
-    "fact_experience_value": "4+ years",
-    "fact_vue": "Vue",
-    "fact_angular": "Angular",
-    "years_3": "3 years",
-    "years_2": "2 years",
+    "fact_experience_value": "5+ years",
+    "fact_base": "Based in",
+    "fact_base_value": "San Severo (FG), Italy",
     "fact_focus": "Focus",
-    "fact_focus_value": "Component architecture, state management, scalable applications"
-  },
-  "Skills": {
-    "title": "My Skills",
-    "group_frameworks": "Frameworks",
-    "group_languages": "Languages",
-    "group_tooling": "Tooling & styling",
-    "years_3": "3 years",
-    "years_2": "2 years"
+    "fact_focus_value": "Vue.js 3, TypeScript, architecture, testing",
+    "education_title": "Education",
+    "education": {
+      "its": {
+        "title": "Higher Technical Diploma, Developer 4.0 (EQF 5)",
+        "place": "ITS Apulia Digital Maker, Foggia — front-end and back-end development, Java, Java EE, SQL, HTML, CSS, JavaScript"
+      },
+      "diploma": {
+        "title": "Accounting diploma: Administration, Finance and Marketing",
+        "place": "I.T.E.S. “Angelo Fraccacreta”, San Severo (FG)"
+      },
+      "eipass": {
+        "title": "EIPASS: European IT certification",
+        "place": "ITS Apulia Digital Maker, Foggia"
+      }
+    },
+    "languages_title": "Languages",
+    "languages": {
+      "it": "Italian",
+      "en": "English",
+      "fr": "French",
+      "level_it": "Native",
+      "level_en": "B2",
+      "level_fr": "A1"
+    }
   },
   "Contact": {
     "title": "Contact Me",
-    "description": "Have a project in mind or just want to say hi? Fill out the form below and I'll get back to you as soon as possible.",
+    "description": "Open to new opportunities. Have a project or a role in mind, or just want to say hi? Send a message and I'll get back to you as soon as possible.",
     "name_placeholder": "Your Name",
     "email_placeholder": "Your Email",
     "message_placeholder": "Your Message",
@@ -55,16 +246,15 @@
     "success_message": "Message sent successfully!",
     "error_message": "Something went wrong. Please try again.",
     "sending": "Sending…",
-    "elsewhere": "Elsewhere"
+    "elsewhere": "Elsewhere",
+    "kicker": "Continue?"
   },
   "Footer": {
     "copyright": "All rights reserved.",
-    "built_with": "Built with Next.js and three.js",
+    "built_with": "Built with Next.js and three.js. Pixel art drawn in code.",
     "top": "Back to top"
   },
   "Configurator": {
-    "kicker": "Project 01",
-    "title": "Build the FA-01",
     "intro": "A fictional mid-engine coupé, modelled entirely in code: no imported assets, every surface is generated from curves in three.js. Change anything and the price follows.",
     "hint": "Drag to rotate",
     "loading": "Generating geometry…",

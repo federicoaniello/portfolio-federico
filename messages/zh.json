@@ -1,53 +1,244 @@
 {
+  "Common": {
+    "stage": "关卡",
+    "present": "至今"
+  },
   "Header": {
-    "about": "关于我",
     "skills": "技能",
+    "experience": "经历",
+    "demo": "演示",
+    "about": "关于我",
     "contact": "联系方式",
-    "configurator": "配置器",
     "menu": "菜单",
     "language": "语言",
     "theme": "切换主题",
     "skip": "跳到内容"
   },
   "Hero": {
-    "subtitle": "前端开发工程师",
-    "description": "我致力于构建美观且功能强大的 Web 体验。在这一领域拥有超过 4 年的经验，我擅长创建现代、响应式和以用户为中心的 Web 应用程序。",
-    "contact_button": "联系我",
+    "hud_player": "玩家 1",
     "availability": "可承接新项目",
-    "configure_button": "配置汽车",
-    "caption": "图 01 — FA-01 型线图。由代码生成，实时绘制。",
-    "length": "长度",
-    "width": "宽度",
-    "height": "高度",
-    "wheelbase": "轴距"
+    "role": "高级前端开发工程师",
+    "stack": "Vue.js · TypeScript",
+    "description": "拥有 5 年以上经验的高级前端开发工程师，使用 Vue.js 3、TypeScript 和 Angular 开发企业级 Web 应用与电商系统。在 Edilportale 担任 5 款线上产品的主要前端开发者。我设计模块化、可测试的架构，并在线上代码库中完成技术迁移。",
+    "cta_skills": "按下开始",
+    "cta_demo": "试试演示",
+    "cta_contact": "联系我",
+    "sheet_title": "角色面板",
+    "sheet_level_value": "5 年+",
+    "sheet_class": "职业",
+    "sheet_class_value": "前端开发",
+    "sheet_guild": "公会",
+    "sheet_main": "主力技术栈",
+    "sheet_skills": "核心技能",
+    "stats": {
+      "years": "年经验",
+      "products": "款线上产品",
+      "tests": "个单元与组件测试 (RDI)",
+      "migrations": "次线上代码库迁移"
+    }
+  },
+  "Skills": {
+    "kicker": "技能树",
+    "title": "技能",
+    "intro": "先是我在生产环境中每天使用的技术栈，然后是我用过的其余技术。等级与分档是我基于真实项目使用情况的自我评估。",
+    "select": "主力技术栈",
+    "level": "等级",
+    "inventory": "完整清单",
+    "legend": "图例",
+    "tier": {
+      "core": "日常技术栈",
+      "solid": "常规使用",
+      "basic": "基础了解"
+    },
+    "core": {
+      "vue": {
+        "meta": "3 年+",
+        "desc": "Composition API、Pinia、Vue Router。已上线的可嵌入库、购买模块和后台系统。"
+      },
+      "ts": {
+        "meta": "5 年+",
+        "desc": "全面启用严格模式：类型化服务、依赖注入容器和基于 Zod 校验的数据边界。"
+      },
+      "angular": {
+        "meta": "2 年",
+        "desc": "跨 7 个大版本将 Angular 从 8 升级到 15，并使用 GSAP 与 ScrollTrigger 制作动画。"
+      },
+      "tailwind": {
+        "meta": "v4",
+        "desc": "设计令牌，并在线上后台系统中完成从 Bootstrap 到 Tailwind CSS v4 的整体迁移。"
+      },
+      "build": {
+        "name": "Vite 与构建工具",
+        "meta": "构建",
+        "desc": "从 Webpack 迁移到 Vite、Rollup 的 UMD/ESM 打包，以及用 Bun 作为包管理器和运行时。"
+      },
+      "testing": {
+        "name": "测试",
+        "meta": "测试先行",
+        "desc": "约 270 个 Vitest 测试、约 60 个 Cypress 测试，以及基于 Playwright 的跨浏览器 E2E。"
+      },
+      "arch": {
+        "name": "架构",
+        "meta": "SOLID",
+        "desc": "依赖注入、Strategy/Facade/Proxy 模式、微前端和可嵌入的 ESM 库。"
+      },
+      "a11y": {
+        "name": "无障碍",
+        "meta": "WCAG",
+        "desc": "欧洲无障碍法案：在电商流程中实现焦点陷阱、键盘导航和 ARIA。"
+      }
+    },
+    "group": {
+      "languages": "语言",
+      "frameworks": "框架与库",
+      "ui": "UI 与样式",
+      "build": "构建与工具",
+      "testing": "测试",
+      "architecture": "架构",
+      "integrations": "集成",
+      "tools": "工具与协作"
+    }
+  },
+  "Experience": {
+    "kicker": "任务日志",
+    "title": "工作经历",
+    "intro": "在 Edilportale 负责五款线上产品，此前在 Exprivia 用两年时间为大型客户开发 Angular 网站。",
+    "levelups": "线上代码库的升级",
+    "levelup_tag": "升级！",
+    "role_edilportale": "前端开发工程师",
+    "clients": "客户",
+    "stack": "技术栈",
+    "status": {
+      "progress": "进行中",
+      "done": "已完成"
+    },
+    "metrics": {
+      "tests": "个测试",
+      "suites": "个测试套件",
+      "e2e": "个 Cypress 测试",
+      "microapps": "个微应用",
+      "majors": "个大版本",
+      "releases": "个版本"
+    },
+    "projects": {
+      "rdi": {
+        "tagline": "用于信息咨询的可嵌入 Vue 3 库",
+        "bullets": [
+          "从零设计并开发了 Archiproducts 与 Archipassport 所有咨询表单背后的库：针对产品、品牌和多产品的咨询，BIM/CAD 文件下载，以及带分页列表、详情和深度链接的用户区。",
+          "采用 SOLID 架构：composition root、依赖注入、可组合的流程，以及用于资源加载的 Strategy 模式；以单个 ESM 包交付，可嵌入任何宿主页面。",
+          "使用 Zod 和 vee-validate 构建表单，映射后端错误，进行 HTML/URL 净化，并处理隐私同意 (GDPR)。",
+          "主导测试先行的重构：用 Vitest 编写 55 个测试套件、约 270 个单元与组件测试，用 Playwright 做跨浏览器 E2E（Chromium、WebKit、移动端），并用 MkDocs 编写技术文档。"
+        ]
+      },
+      "estore": {
+        "tagline": "Archiproducts Store 的 Vue 3 购买模块",
+        "bullets": [
+          "用 Vue 3 和 TypeScript 开发了新的购买模块，由 ASP.NET Core Backend-for-Frontend 提供服务，也可复用于外部门户。",
+          "实现商业逻辑：规格与计量单位、含增值税和币种的价格、outlet 与 ambassador 价格、能效标签、配送与自提、购物车、报价请求、Klarna、Expivi 3D 配置器、GTM 跟踪和 i18n。",
+          "将构建从 Webpack 迁移到 Vite 和 Bun；引入约 60 个 Cypress 组件与 E2E 测试，并落实无障碍要求（ARIA、焦点陷阱）。"
+        ]
+      },
+      "catalog": {
+        "tagline": "电商目录管理后台",
+        "bullets": [
+          "搭建了客户端结构并主导其技术演进：引入 TypeScript、ESLint、Pinia、服务依赖注入容器，并完整迁移到 Composition API。",
+          "开发了类 Excel 的商品表格用于价目表管理：筛选、分页、导入/导出、键盘导航，以及面向海量数据的虚拟滚动。",
+          "借助 SignalR 实时推送导入/导出任务进度，使用 Unleash 功能开关，并支持明暗主题。",
+          "将构建从 Webpack 迁移到 Vite（并集成 ASP.NET Core 的 manifest），将样式从 Bootstrap 迁移到带设计令牌的 Tailwind CSS v4；使用 Vitest 做单元测试、Cypress 做 E2E。"
+        ]
+      },
+      "store": {
+        "tagline": "B2C 电商与卖家后台",
+        "bullets": [
+          "用 Vue.js 和 Vuex 从零重写商品页的购买模块（销售漏斗的核心组件），并演进为在 Vuex action 中集中调用 API 的模块化 V2。",
+          "将原先用 Razor 和 jQuery 编写的组件迁移到 Vue，开发了 9 个嵌入 Razor 页面的微应用：侧滑迷你购物车、4 步报价向导、加入购物车、信息咨询、带状态步骤条的订单历史。",
+          "将构建从 Webpack 4 升级到 5 并实现组件异步加载，包管理从 Yarn 换成 Bun，并在 Archiseller 后台将 Bootstrap 从 3 升级到 5。",
+          "落实欧洲无障碍法案要求（焦点陷阱、键盘导航），并实现 GTM 事件和 Klarna 展示位。"
+        ]
+      },
+      "expivi": {
+        "tagline": "3D 配置器的 TypeScript 库",
+        "bullets": [
+          "重写了 Expivi 3D 配置器与购买模块之间的桥接层：数据规范化、属性的递归查找树和变体匹配，对组合选项也会校验 3D 对应关系，并自动选中默认配置。",
+          "通过 postMessage 实现 iframe 之间的跨窗口通信；升级工具链（Rollup 2 → 4、TypeScript 4 → 5.6、RxJS 6 → 7），并负责 4.0 到 4.2.1 的版本发布。"
+        ]
+      }
+    },
+    "roles": {
+      "exprivia": {
+        "title": "前端开发工程师",
+        "bullets": [
+          "使用 Angular 和 TypeScript 为 Eni Plenitude 开发网页和组件，包括基于 GSAP 与 ScrollTrigger 的高级动画。",
+          "将 Mooney S.p.A. 的网站从 Angular 8 升级到 Angular 15，处理了 7 个大版本及其破坏性变更。",
+          "将 Mooney 移动应用从 Ionic 3 迁移到 Ionic 6。"
+        ]
+      },
+      "internship": {
+        "title": "Web 开发（实习）",
+        "bullets": [
+          "使用 Angular 为 Eni Plenitude 开发和维护网页。"
+        ]
+      }
+    }
+  },
+  "Demo": {
+    "kicker": "奖励关卡",
+    "title": "演示",
+    "tablist": "选择演示",
+    "intro": "两个完全用 three.js 代码生成的 3D 配置器：没有导入任何模型或贴图。在 Archiproducts，我把商用 3D 配置器 (Expivi) 集成进购买流程；这些演示是同类问题，只是从零构建。",
+    "tabs": {
+      "car": {
+        "title": "超跑 FA-01",
+        "desc": "一辆虚构的中置引擎跑车：涂装、轮毂、空气动力套件，价格和性能实时变化。"
+      },
+      "armor": {
+        "title": "盔甲工坊",
+        "desc": "一个方块英雄，四个盔甲栏位、六种材质，以及游戏中的真实数值。"
+      }
+    }
   },
   "About": {
+    "kicker": "玩家档案",
     "title": "关于我",
-    "paragraph1": "我是一名充满热情的前端开发人员，非常注重创建优雅且高效的用户界面。我的 Web 开发之旅始于 4 年多前，从那时起，我一直致力于学习和掌握现代 Web 技术。",
-    "paragraph2": "我在基于组件的框架方面拥有丰富的经验，包括 3 年的 Vue 经验和 2 年的 Angular 经验。这些背景使我对状态管理、组件架构和构建可扩展应用程序有了深刻的理解。",
-    "paragraph3": "我喜欢解决复杂的问题并将想法变为现实。我总是渴望迎接新的挑战，并与团队合作构建令人惊叹的产品。",
+    "paragraph1": "我使用严格模式的 TypeScript 和测试先行的方法，设计模块化、可测试的前端架构（SOLID、依赖注入、设计模式）。",
+    "paragraph2": "我在线上代码库中完成技术迁移：Webpack → Vite、Bootstrap → Tailwind CSS v4、jQuery/Razor → Vue.js、Angular 8 → 15。",
+    "paragraph3": "无障碍是我构建产品的一部分（WCAG 与欧洲无障碍法案），日常工作中也使用 AI 辅助开发（Claude Code）。",
     "facts_title": "概览",
     "fact_role": "职位",
     "fact_experience": "经验",
-    "fact_experience_value": "4 年以上",
-    "fact_vue": "Vue",
-    "fact_angular": "Angular",
-    "years_3": "3 年",
-    "years_2": "2 年",
+    "fact_experience_value": "5 年以上",
+    "fact_base": "所在地",
+    "fact_base_value": "意大利 圣塞韦罗 (FG)",
     "fact_focus": "专注",
-    "fact_focus_value": "组件架构、状态管理、可扩展应用"
-  },
-  "Skills": {
-    "title": "我的技能",
-    "group_frameworks": "框架",
-    "group_languages": "语言",
-    "group_tooling": "工具与样式",
-    "years_3": "3 年",
-    "years_2": "2 年"
+    "fact_focus_value": "Vue.js 3、TypeScript、架构、测试",
+    "education_title": "教育背景",
+    "education": {
+      "its": {
+        "title": "高级技术文凭 Developer 4.0 (EQF 5)",
+        "place": "ITS Apulia Digital Maker，福贾 —— 前端与后端开发、Java、Java EE、SQL、HTML、CSS、JavaScript"
+      },
+      "diploma": {
+        "title": "会计专业文凭：管理、金融与市场营销",
+        "place": "I.T.E.S. “Angelo Fraccacreta”，圣塞韦罗 (FG)"
+      },
+      "eipass": {
+        "title": "EIPASS：欧洲信息技术认证",
+        "place": "ITS Apulia Digital Maker，福贾"
+      }
+    },
+    "languages_title": "语言",
+    "languages": {
+      "it": "意大利语",
+      "en": "英语",
+      "fr": "法语",
+      "level_it": "母语",
+      "level_en": "B2",
+      "level_fr": "A1"
+    }
   },
   "Contact": {
     "title": "联系我",
-    "description": "有项目想法或者只是想打个招呼？请填写下方的表格，我会尽快回复您。",
+    "description": "欢迎新的合作机会。有项目或职位想聊，或者只是想打个招呼？给我发消息，我会尽快回复。",
     "name_placeholder": "你的名字",
     "email_placeholder": "你的邮箱",
     "message_placeholder": "你的留言",
@@ -55,16 +246,15 @@
     "success_message": "消息发送成功！",
     "error_message": "出现了一些问题，请重试。",
     "sending": "发送中…",
-    "elsewhere": "其他渠道"
+    "elsewhere": "其他渠道",
+    "kicker": "继续？"
   },
   "Footer": {
     "copyright": "版权所有。",
-    "built_with": "基于 Next.js 与 three.js 构建",
+    "built_with": "基于 Next.js 与 three.js 构建，像素画由代码绘制。",
     "top": "回到顶部"
   },
   "Configurator": {
-    "kicker": "项目 01",
-    "title": "打造你的 FA-01",
     "intro": "一辆虚构的中置发动机跑车，完全由代码建模：没有导入任何素材，每一个曲面都由 three.js 中的曲线生成。随意更改配置，价格会实时更新。",
     "hint": "拖动旋转",
     "loading": "正在生成几何体…",

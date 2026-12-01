@@ -8,6 +8,10 @@ export default getRequestConfig(async ({ requestLocale }) => {
 
   return {
     locale,
-    messages: (await import(`../../messages/${locale}.json`)).default,
+    // The Minecraft armour demo keeps its strings in messages/armor/<locale>.json (namespace "Armor").
+    messages: {
+      ...(await import(`../../messages/${locale}.json`)).default,
+      Armor: (await import(`../../messages/armor/${locale}.json`)).default,
+    },
   };
 });

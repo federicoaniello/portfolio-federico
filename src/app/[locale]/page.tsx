@@ -1,6 +1,7 @@
 import About from '@/components/About';
 import ContactForm from '@/components/ContactForm';
-import Configurator from '@/components/configurator/Configurator';
+import Demo from '@/components/demo/Demo';
+import Experience from '@/components/Experience';
 import Footer from '@/components/Footer';
 import Header from '@/components/Header';
 import Hero from '@/components/Hero';
@@ -12,9 +13,10 @@ export default function Home() {
       <Header />
       <main id="main">
         <Hero />
-        <Configurator />
-        <About />
         <Skills />
+        <Experience />
+        <Demo />
+        <About />
         <ContactForm />
       </main>
       <Footer />

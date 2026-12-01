@@ -1,0 +1,65 @@
+{
+  "title": "Fucina armature",
+  "viewport_label": "Personaggio 3D a blocchi, interattivo, con l'armatura selezionata",
+  "hint": "Trascina per ruotare",
+  "loading": "Posiziono i blocchi…",
+  "no_webgl": "Il tuo browser non supporta WebGL, quindi la vista 3D non è disponibile. Il selettore delle armature funziona comunque.",
+  "pose": "Posa",
+  "poses": {
+    "idle": "Fermo",
+    "walk": "Cammina"
+  },
+  "equipment": "Equipaggiamento",
+  "slots": {
+    "head": "Elmo",
+    "chest": "Corazza",
+    "legs": "Gambali",
+    "feet": "Stivali"
+  },
+  "materials": {
+    "none": "Nessuno",
+    "leather": "Cuoio",
+    "chainmail": "Maglia",
+    "iron": "Ferro",
+    "gold": "Oro",
+    "diamond": "Diamante",
+    "netherite": "Netherite"
+  },
+  "dye_title": "Tintura del cuoio",
+  "dyes": {
+    "natural": "Naturale",
+    "white": "Bianco",
+    "orange": "Arancione",
+    "magenta": "Magenta",
+    "lightBlue": "Azzurro",
+    "yellow": "Giallo",
+    "lime": "Verde lime",
+    "pink": "Rosa",
+    "gray": "Grigio",
+    "lightGray": "Grigio chiaro",
+    "cyan": "Ciano",
+    "purple": "Viola",
+    "blue": "Blu",
+    "brown": "Marrone",
+    "green": "Verde",
+    "red": "Rosso",
+    "black": "Nero"
+  },
+  "presets_title": "Set rapidi",
+  "presets": {
+    "diamond": "Tutto diamante",
+    "netherite": "Netherite",
+    "gold": "Oro",
+    "chainmail": "Maglia",
+    "mixed": "Set misto",
+    "random": "Casuale",
+    "none": "Togli tutto",
+    "reset": "Reimposta"
+  },
+  "stats_title": "Statistiche",
+  "armor": "Armatura",
+  "toughness": "Tenacia dell'armatura",
+  "knockback": "Resistenza al contraccolpo",
+  "durability": "Durabilità totale",
+  "disclaimer": "Omaggio non ufficiale di un fan, non affiliato a Mojang né a Microsoft. «Minecraft» è un loro marchio. Ogni texture è generata via codice e i valori sono quelli pubblicati dal gioco."
+}

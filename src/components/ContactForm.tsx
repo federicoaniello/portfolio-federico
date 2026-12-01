@@ -1,10 +1,9 @@
 'use client';
 
-import { Loader2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import Reveal from './ui/Reveal';
-import SectionMark from './ui/SectionMark';
+import SectionHead from './ui/SectionHead';
 
 type Status = 'idle' | 'loading' | 'success' | 'error';
 
@@ -14,7 +13,7 @@ const LINKS = [
 ];
 
 const field =
-  'w-full border-0 border-b border-ink bg-transparent px-0 py-3 text-lg text-ink outline-none transition-colors placeholder:text-ink-2 focus:border-accent focus:shadow-[0_1px_0_0_var(--accent)]';
+  'mt-2 w-full border-4 border-px-line bg-px-panel px-4 py-3 font-retro text-lg text-px-ink outline-none transition-colors placeholder:text-px-ink-2 focus:border-px-hl';
 
 export default function ContactForm() {
   const t = useTranslations('Contact');
@@ -44,30 +43,25 @@ export default function ContactForm() {
   };
 
   return (
-    <section id="contact" className="py-16 md:py-24">
+    <section id="contact" className="py-20 md:py-28">
       <div className="mx-auto max-w-[1360px] px-5 md:px-8">
-        <Reveal>
-          <SectionMark n="04" />
-          <h2 className="display mt-4 text-[min(21vw,7.5rem)] sm:text-[min(10.5vw,9rem)]">{t('title')}</h2>
-        </Reveal>
+        <SectionHead n="05" kicker={t('kicker')} title={t('title')} />
 
-        <div className="mt-10 grid gap-12 md:mt-14 lg:grid-cols-12 lg:gap-16">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <Reveal className="lg:col-span-5">
-            <p className="max-w-md text-[1.08rem] leading-relaxed text-ink-2">{t('description')}</p>
-            <p className="eyebrow mt-10 border-b border-ink pb-3">{t('elsewhere')}</p>
+            <p className="px-text max-w-md text-[1.2rem] !text-px-ink">{t('description')}</p>
+            <p className="px-label mt-10 border-b-4 border-px-line/50 pb-3">{t('elsewhere')}</p>
             <ul>
               {LINKS.map((l) => (
-                <li key={l.label} className="border-b border-rule">
+                <li key={l.label} className="border-b-4 border-px-line/30">
                   <a
                     href={l.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-baseline justify-between py-4 font-display text-4xl font-bold uppercase leading-none transition-colors hover:text-accent"
+                    className="group flex items-center justify-between py-5 font-pixel text-[clamp(0.9rem,2.6vw,1.2rem)] uppercase leading-none transition-colors hover:text-px-hl"
                   >
                     {l.label}
-                    <span aria-hidden className="font-mono text-base transition-transform group-hover:translate-x-1">
-                      ↗
-                    </span>
+                    <span aria-hidden className="px-arrow transition-transform duration-150 ease-[steps(2)] group-hover:translate-x-2" />
                   </a>
                 </li>
               ))}
@@ -75,42 +69,43 @@ export default function ContactForm() {
           </Reveal>
 
           <Reveal className="lg:col-span-7" delay={80}>
-            <form onSubmit={handleSubmit} className="flex flex-col gap-8" noValidate={false}>
+            <form onSubmit={handleSubmit} className="px-box px-box-strong flex flex-col gap-7 p-5 md:p-8">
               <div>
-                <label htmlFor="name" className="eyebrow">
+                <label htmlFor="name" className="px-label">
                   {t('name_placeholder')}
                 </label>
                 <input id="name" name="name" type="text" autoComplete="name" required value={name} onChange={(e) => setName(e.target.value)} className={field} />
               </div>
               <div>
-                <label htmlFor="email" className="eyebrow">
+                <label htmlFor="email" className="px-label">
                   {t('email_placeholder')}
                 </label>
                 <input id="email" name="email" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} className={field} />
               </div>
               <div>
-                <label htmlFor="message" className="eyebrow">
+                <label htmlFor="message" className="px-label">
                   {t('message_placeholder')}
                 </label>
                 <textarea id="message" name="message" rows={5} required value={message} onChange={(e) => setMessage(e.target.value)} className={`${field} resize-none`} />
               </div>
 
-              <button type="submit" disabled={status === 'loading'} className="btn btn-accent w-full !py-4 sm:w-auto sm:self-start sm:!px-10">
+              <button type="submit" disabled={status === 'loading'} className="px-btn w-full !py-5 sm:w-auto sm:self-start sm:!px-10">
                 {status === 'loading' ? (
                   <>
-                    <Loader2 size={15} className="animate-spin" aria-hidden />
+                    <span aria-hidden className="block size-3 animate-[px-blink_0.6s_steps(1)_infinite] bg-px-dark" />
                     {t('sending')}
                   </>
                 ) : (
                   <>
-                    {t('submit_button')} <span aria-hidden>→</span>
+                    {t('submit_button')}
+                    <span aria-hidden className="px-arrow" />
                   </>
                 )}
               </button>
 
               <div role="status" aria-live="polite" className="min-h-6">
-                {status === 'success' && <p className="border-l-2 border-accent pl-3 text-sm font-medium">{t('success_message')}</p>}
-                {status === 'error' && <p className="border-l-2 border-accent pl-3 text-sm font-medium">{t('error_message')}</p>}
+                {status === 'success' && <p className="border-l-8 border-px-lime pl-3 text-lg font-semibold text-px-ink">{t('success_message')}</p>}
+                {status === 'error' && <p className="border-l-8 border-px-red pl-3 text-lg font-semibold text-px-ink">{t('error_message')}</p>}
               </div>
             </form>
           </Reveal>

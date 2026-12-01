@@ -1,0 +1,65 @@
+{
+  "title": "盔甲锻造坊",
+  "viewport_label": "穿着所选盔甲的可交互 3D 方块角色",
+  "hint": "拖动以旋转",
+  "loading": "正在摆放方块…",
+  "no_webgl": "你的浏览器不支持 WebGL，因此无法显示 3D 视图。盔甲选择器仍可正常使用。",
+  "pose": "姿势",
+  "poses": {
+    "idle": "站立",
+    "walk": "行走"
+  },
+  "equipment": "装备",
+  "slots": {
+    "head": "头盔",
+    "chest": "胸甲",
+    "legs": "护腿",
+    "feet": "靴子"
+  },
+  "materials": {
+    "none": "无",
+    "leather": "皮革",
+    "chainmail": "锁链",
+    "iron": "铁",
+    "gold": "金",
+    "diamond": "钻石",
+    "netherite": "下界合金"
+  },
+  "dye_title": "皮革染色",
+  "dyes": {
+    "natural": "原色",
+    "white": "白色",
+    "orange": "橙色",
+    "magenta": "品红色",
+    "lightBlue": "淡蓝色",
+    "yellow": "黄色",
+    "lime": "黄绿色",
+    "pink": "粉红色",
+    "gray": "灰色",
+    "lightGray": "淡灰色",
+    "cyan": "青色",
+    "purple": "紫色",
+    "blue": "蓝色",
+    "brown": "棕色",
+    "green": "绿色",
+    "red": "红色",
+    "black": "黑色"
+  },
+  "presets_title": "快速套装",
+  "presets": {
+    "diamond": "全套钻石",
+    "netherite": "下界合金",
+    "gold": "全套金",
+    "chainmail": "锁链",
+    "mixed": "混搭套装",
+    "random": "随机",
+    "none": "全部卸下",
+    "reset": "重置"
+  },
+  "stats_title": "属性",
+  "armor": "盔甲值",
+  "toughness": "盔甲韧性",
+  "knockback": "击退抗性",
+  "durability": "总耐久",
+  "disclaimer": "非官方粉丝致敬作品，与 Mojang 和 Microsoft 无关。“Minecraft”是其商标。所有贴图均由代码生成，数值取自游戏公布的数据。"
+}

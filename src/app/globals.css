@@ -3,10 +3,30 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * Design tokens. Warm paper + ink, one accent.
- * The accent is used for marks and fills, never for small body text.
+ * Two design systems live side by side:
+ *
+ *  1. 8-bit  (--px-*, .px-* classes, font-pixel / font-retro): the whole site.
+ *  2. Modern (--bg, --ink, .eyebrow, .display, .btn, font-display / font-sans / font-mono):
+ *     only the FA-01 car configurator, wrapped in `.modern-ui`. It is deliberately NOT 8-bit.
+ *
+ * The palette is neutral grey with muted, desaturated accents. Fills use the fixed colours; text and
+ * lines use the theme-aware tokens so contrast holds in both themes.
  */
 :root {
+  /* ---- 8-bit, light ("day") ---- */
+  --px-bg: #d6d6d2;
+  --px-bg-2: #c8c8c4;
+  --px-panel: #ececea;
+  --px-panel-2: #dededa;
+  --px-ink: #1d1d1f;
+  --px-ink-2: #4b4b50;
+  --px-line: #1d1d1f;
+  --px-hl: #8a4651; /* highlight text */
+  --px-hl-2: #3c4a78; /* secondary highlight text */
+  --px-shadow: rgb(29 29 31 / 0.25);
+  --px-dot: rgb(29 29 31 / 0.09);
+
+  /* ---- modern (configurator only), light ---- */
   --bg: #e9e6de;
   --surface: #f2f0ea;
   --ink: #151513;
@@ -19,6 +39,20 @@
 }
 
 .dark {
+  /* ---- 8-bit, dark ("night") ---- */
+  --px-bg: #1c1c1e;
+  --px-bg-2: #151516;
+  --px-panel: #2b2b2e;
+  --px-panel-2: #38383c;
+  --px-ink: #efefef;
+  --px-ink-2: #a3a3a9;
+  --px-line: #6b6b72;
+  --px-hl: #e0c27a;
+  --px-hl-2: #9fc7cc;
+  --px-shadow: rgb(0 0 0 / 0.45);
+  --px-dot: rgb(239 239 239 / 0.05);
+
+  /* ---- modern (configurator only), dark ---- */
   --bg: #0e0e0d;
   --surface: #161615;
   --ink: #ebe8df;
@@ -40,16 +74,50 @@
   --color-accent-fill: var(--accent-fill);
   --color-on-accent: var(--on-accent);
 
+  --color-px-bg: var(--px-bg);
+  --color-px-bg-2: var(--px-bg-2);
+  --color-px-panel: var(--px-panel);
+  --color-px-panel-2: var(--px-panel-2);
+  --color-px-ink: var(--px-ink);
+  --color-px-ink-2: var(--px-ink-2);
+  --color-px-line: var(--px-line);
+  --color-px-hl: var(--px-hl);
+  --color-px-hl-2: var(--px-hl-2);
+
+  /* Modern stack (configurator) */
   --font-display: var(--f-display), "Arial Narrow", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
   --font-sans: var(--f-body), system-ui, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
   --font-mono: var(--f-mono), ui-monospace, "SF Mono", Consolas, monospace;
+
+  /* 8-bit stack. Neither pixel font has CJK glyphs, so Chinese falls back to the system UI font. */
+  --font-pixel: var(--f-pixel), "Courier New", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", monospace;
+  --font-retro: var(--f-retro), "Courier New", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", monospace;
+}
+
+/* Fixed palette (fills). Same in both themes; pair with --color-px-dark text. */
+@theme {
+  --color-px-black: #0c0c0d;
+  --color-px-dark: #1c1c1e;
+  --color-px-white: #efefef;
+  --color-px-red: #a14b57;
+  --color-px-orange: #c48a62;
+  --color-px-yellow: #dcc072;
+  --color-px-lime: #a4c485;
+  --color-px-green: #5f9f78;
+  --color-px-teal: #4f8187;
+  --color-px-navy: #44547f;
+  --color-px-blue: #5675b4;
+  --color-px-sky: #7ba3cc;
+  --color-px-cyan: #96c8cc;
+  --color-px-grey: #9a9aa0;
+  --color-px-slate: #6b6b72;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
-    background: var(--bg);
+    scroll-padding-top: 5.5rem;
+    background: var(--px-bg);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -58,21 +126,42 @@
     }
   }
 
+  /* No background on body: the star field (body::before, z-index -1) must show through. */
   body {
-    background: var(--bg);
-    color: var(--ink);
-    font-family: var(--font-sans);
+    color: var(--px-ink);
+    font-family: var(--font-retro);
+    font-size: 1.125rem;
+    line-height: 1.55;
     overflow-x: clip;
-    text-rendering: optimizeLegibility;
+  }
+
+  /* Dark: a quiet star field. Light: a dotted "graph paper" texture. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    image-rendering: pixelated;
+    background-image: radial-gradient(var(--px-dot) 2px, transparent 2px);
+    background-size: 16px 16px;
+  }
+  .dark body::before {
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='192' shape-rendering='crispEdges'%3E%3Cg fill='%23efefef' fill-opacity='.4'%3E%3Crect x='14' y='22' width='2' height='2'/%3E%3Crect x='96' y='10' width='2' height='2'/%3E%3Crect x='150' y='64' width='2' height='2'/%3E%3Crect x='40' y='110' width='2' height='2'/%3E%3Crect x='120' y='150' width='2' height='2'/%3E%3Crect x='172' y='176' width='2' height='2'/%3E%3Crect x='66' y='172' width='2' height='2'/%3E%3Crect x='168' y='120' width='2' height='2'/%3E%3Crect x='132' y='96' width='2' height='2'/%3E%3C/g%3E%3Cg fill='%23efefef' fill-opacity='.22'%3E%3Crect x='68' y='54' width='4' height='4'/%3E%3Crect x='24' y='150' width='4' height='4'/%3E%3C/g%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='288' height='288' shape-rendering='crispEdges'%3E%3Cg fill='%23efefef' fill-opacity='.28'%3E%3Crect x='40' y='60' width='2' height='2'/%3E%3Crect x='210' y='32' width='2' height='2'/%3E%3Crect x='120' y='140' width='2' height='2'/%3E%3Crect x='250' y='200' width='2' height='2'/%3E%3Crect x='70' y='250' width='2' height='2'/%3E%3Crect x='20' y='200' width='2' height='2'/%3E%3C/g%3E%3Cg fill='%23efefef' fill-opacity='.16'%3E%3Crect x='180' y='110' width='4' height='4'/%3E%3C/g%3E%3C/svg%3E");
+    background-size:
+      192px 192px,
+      288px 288px;
   }
 
   ::selection {
-    background: var(--accent);
-    color: #fff;
+    background: var(--px-hl);
+    color: var(--px-bg);
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 4px solid var(--px-hl);
     outline-offset: 3px;
   }
 
@@ -81,7 +170,268 @@
   }
 }
 
+/* ============================== 8-bit components ============================== */
 @layer components {
+  /* Pixel-notched corners: clip the 4px corner squares off a bordered box. */
+  .px-box {
+    --n: 4px;
+    border: var(--n) solid var(--px-line);
+    background: var(--px-panel);
+    color: var(--px-ink);
+    clip-path: polygon(
+      0 var(--n),
+      var(--n) var(--n),
+      var(--n) 0,
+      calc(100% - var(--n)) 0,
+      calc(100% - var(--n)) var(--n),
+      100% var(--n),
+      100% calc(100% - var(--n)),
+      calc(100% - var(--n)) calc(100% - var(--n)),
+      calc(100% - var(--n)) 100%,
+      var(--n) 100%,
+      var(--n) calc(100% - var(--n)),
+      0 calc(100% - var(--n))
+    );
+  }
+  .px-box-2 {
+    background: var(--px-panel-2);
+  }
+  .px-box-strong {
+    border-color: var(--px-ink);
+  }
+  /* Soft inner bevel so panels read as raised blocks. */
+  .px-raised {
+    box-shadow:
+      inset calc(var(--n) * -1) calc(var(--n) * -1) 0 0 rgb(0 0 0 / 0.14),
+      inset var(--n) var(--n) 0 0 rgb(255 255 255 / 0.1);
+  }
+
+  /* Hard pixel drop shadow: put on a wrapper, because clip-path would cut it off the box. */
+  .px-drop {
+    filter: drop-shadow(6px 6px 0 var(--px-shadow));
+  }
+
+  .px-title {
+    font-family: var(--font-pixel);
+    font-weight: 400;
+    line-height: 1.25;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+    letter-spacing: 0;
+  }
+  .px-h1 {
+    font-size: clamp(1.55rem, 8.6vw, 4.4rem);
+    line-height: 1.12;
+    text-shadow: 0.075em 0.075em 0 var(--px-shadow);
+  }
+  .px-h2 {
+    font-size: clamp(1.05rem, 4.9vw, 2.35rem);
+    text-shadow: 0.1em 0.1em 0 var(--px-shadow);
+  }
+  .px-h3 {
+    font-size: clamp(0.78rem, 2.4vw, 1rem);
+    line-height: 1.5;
+  }
+
+  .px-label {
+    font-family: var(--font-pixel);
+    font-size: 0.625rem;
+    line-height: 1.6;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--px-ink-2);
+  }
+
+  .px-text {
+    font-family: var(--font-retro);
+    font-size: 1.1rem;
+    line-height: 1.55;
+    color: var(--px-ink-2);
+    /* German compounds can be wider than a phone: hyphenate, and break as a last resort. */
+    hyphens: auto;
+    overflow-wrap: break-word;
+  }
+
+  .px-btn {
+    --n: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 1rem 1.35rem;
+    font-family: var(--font-pixel);
+    font-size: 0.68rem;
+    line-height: 1.2;
+    text-transform: uppercase;
+    text-align: center;
+    color: var(--color-px-dark);
+    background: var(--px-btn-bg, var(--color-px-lime));
+    border: var(--n) solid var(--color-px-black);
+    clip-path: polygon(
+      0 var(--n),
+      var(--n) var(--n),
+      var(--n) 0,
+      calc(100% - var(--n)) 0,
+      calc(100% - var(--n)) var(--n),
+      100% var(--n),
+      100% calc(100% - var(--n)),
+      calc(100% - var(--n)) calc(100% - var(--n)),
+      calc(100% - var(--n)) 100%,
+      var(--n) 100%,
+      var(--n) calc(100% - var(--n)),
+      0 calc(100% - var(--n))
+    );
+    box-shadow:
+      inset -4px -4px 0 0 rgb(0 0 0 / 0.28),
+      inset 4px 4px 0 0 rgb(255 255 255 / 0.35);
+    transition: filter 0.1s steps(2);
+  }
+  .px-btn:hover {
+    filter: brightness(1.1);
+  }
+  .px-btn:active {
+    transform: translateY(2px);
+    box-shadow:
+      inset 4px 4px 0 0 rgb(0 0 0 / 0.28),
+      inset -4px -4px 0 0 rgb(255 255 255 / 0.2);
+  }
+  .px-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    filter: grayscale(0.6);
+  }
+  .px-btn-yellow {
+    --px-btn-bg: var(--color-px-yellow);
+  }
+  .px-btn-sky {
+    --px-btn-bg: var(--color-px-sky);
+  }
+  .px-btn-red {
+    --px-btn-bg: var(--color-px-red);
+    color: #fff;
+  }
+  .px-btn-ghost {
+    --px-btn-bg: var(--px-panel);
+    color: var(--px-ink);
+    border-color: var(--px-ink);
+  }
+
+  .px-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.28rem 0.6rem;
+    font-family: var(--font-retro);
+    font-size: 1rem;
+    line-height: 1.2;
+    color: var(--px-ink);
+    background: var(--px-panel-2);
+    border: 2px solid var(--px-line);
+  }
+
+  /* Segmented meter: <div class="px-meter" style="--on:7; --max:10"> with .px-cell children */
+  .px-meter {
+    display: flex;
+    gap: 3px;
+  }
+  .px-cell {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 0.8rem;
+    background: rgb(0 0 0 / 0.28);
+    box-shadow: inset 0 -3px 0 0 rgb(0 0 0 / 0.25);
+  }
+  .px-cell[data-on="true"] {
+    background: var(--cell, var(--color-px-lime));
+    box-shadow:
+      inset 0 -3px 0 0 rgb(0 0 0 / 0.25),
+      inset 0 3px 0 0 rgb(255 255 255 / 0.35);
+  }
+
+  /* Typewriter: a monospaced line revealed one character at a time. Set --ch to its length. */
+  .px-type {
+    display: inline-block;
+    max-width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    vertical-align: bottom;
+    width: calc(var(--ch) * 1ch);
+    animation: px-type calc(var(--ch) * 55ms) steps(var(--ch)) 0.4s both;
+  }
+
+  /* Meter cells light up one after another. */
+  .px-meter-anim .px-cell[data-on="true"] {
+    animation: px-fill 0.2s steps(2) both;
+    animation-delay: var(--d, 0ms);
+  }
+
+  .px-cursor::after {
+    content: "";
+    display: inline-block;
+    width: 0.55em;
+    height: 0.9em;
+    margin-left: 0.2em;
+    vertical-align: -0.1em;
+    background: currentColor;
+    animation: px-blink 1s steps(1) infinite;
+  }
+
+  /* 8x8 stepped triangle (points right). Rotate it for other directions. */
+  .px-arrow {
+    display: inline-block;
+    width: 0.6rem;
+    height: 0.6rem;
+    flex: none;
+    background: currentColor;
+    clip-path: polygon(0 0, 25% 0, 25% 12.5%, 50% 12.5%, 50% 25%, 75% 25%, 75% 37.5%, 100% 37.5%, 100% 62.5%, 75% 62.5%, 75% 75%, 50% 75%, 50% 87.5%, 25% 87.5%, 25% 100%, 0 100%);
+  }
+
+  .px-ground {
+    height: 16px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='16' shape-rendering='crispEdges'%3E%3Crect width='32' height='16' fill='%236b6b72'/%3E%3Crect width='32' height='4' fill='%239a9aa0'/%3E%3Crect x='0' y='4' width='4' height='4' fill='%239a9aa0'/%3E%3Crect x='16' y='4' width='4' height='4' fill='%239a9aa0'/%3E%3Crect x='8' y='10' width='4' height='4' fill='%2353535a'/%3E%3Crect x='24' y='8' width='4' height='4' fill='%2353535a'/%3E%3C/svg%3E");
+    background-size: 32px 16px;
+    image-rendering: pixelated;
+  }
+
+  /* Marquee. Two identical halves; translate by half the track. */
+  .px-marquee {
+    display: flex;
+    width: max-content;
+    animation: px-marquee 45s linear infinite;
+  }
+  .px-marquee:hover {
+    animation-play-state: paused;
+  }
+
+  /* Reveal on scroll, in stepped (frame-by-frame) fashion. */
+  .reveal-hidden {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  .reveal-hidden.reveal-in {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.5s steps(5),
+      transform 0.5s steps(5);
+  }
+
+  /* ---- Modern wrapper: restores the original look for the car configurator ---- */
+  .modern-ui {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  .modern-ui :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
   .eyebrow {
     font-family: var(--font-mono);
     font-size: 0.72rem;
@@ -151,24 +501,27 @@
   .link-line:hover {
     background-size: 0% 1px;
   }
+}
 
-  /* Reveal on scroll: only below-the-fold elements get hidden (see Reveal.tsx), so no flash on load. */
+@media (prefers-reduced-motion: reduce) {
   .reveal-hidden {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  .reveal-hidden.reveal-in {
     opacity: 1;
     transform: none;
-    transition:
-      opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
-      transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
-  @media (prefers-reduced-motion: reduce) {
-    .reveal-hidden {
-      opacity: 1;
-      transform: none;
-    }
+  .px-marquee {
+    animation: none;
+    flex-wrap: wrap;
+    width: auto;
+  }
+  .px-marquee-dup {
+    display: none;
+  }
+  .px-type,
+  .px-meter-anim .px-cell[data-on="true"] {
+    animation: none;
+  }
+  .px-cursor::after {
+    animation: none;
   }
 }
 
@@ -178,5 +531,51 @@
   }
   100% {
     transform: translateX(300%);
+  }
+}
+
+@keyframes px-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes px-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes px-bob {
+  0%,
+  49% {
+    transform: translateY(0);
+  }
+  50%,
+  100% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes px-type {
+  from {
+    width: 0;
+  }
+}
+
+@keyframes px-fill {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }

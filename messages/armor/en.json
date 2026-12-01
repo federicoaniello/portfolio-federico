@@ -1,0 +1,65 @@
+{
+  "title": "Armor Forge",
+  "viewport_label": "Interactive 3D blocky character wearing the selected armor",
+  "hint": "Drag to rotate",
+  "loading": "Placing blocks…",
+  "no_webgl": "Your browser can't run WebGL, so the 3D view is unavailable. The armor picker still works.",
+  "pose": "Pose",
+  "poses": {
+    "idle": "Idle",
+    "walk": "Walk"
+  },
+  "equipment": "Equipment",
+  "slots": {
+    "head": "Helmet",
+    "chest": "Chestplate",
+    "legs": "Leggings",
+    "feet": "Boots"
+  },
+  "materials": {
+    "none": "None",
+    "leather": "Leather",
+    "chainmail": "Chainmail",
+    "iron": "Iron",
+    "gold": "Gold",
+    "diamond": "Diamond",
+    "netherite": "Netherite"
+  },
+  "dye_title": "Leather dye",
+  "dyes": {
+    "natural": "Natural",
+    "white": "White",
+    "orange": "Orange",
+    "magenta": "Magenta",
+    "lightBlue": "Light blue",
+    "yellow": "Yellow",
+    "lime": "Lime",
+    "pink": "Pink",
+    "gray": "Gray",
+    "lightGray": "Light gray",
+    "cyan": "Cyan",
+    "purple": "Purple",
+    "blue": "Blue",
+    "brown": "Brown",
+    "green": "Green",
+    "red": "Red",
+    "black": "Black"
+  },
+  "presets_title": "Quick sets",
+  "presets": {
+    "diamond": "Full diamond",
+    "netherite": "Netherite",
+    "gold": "Gold",
+    "chainmail": "Chainmail",
+    "mixed": "Mixed set",
+    "random": "Random",
+    "none": "Unequip all",
+    "reset": "Reset"
+  },
+  "stats_title": "Stats",
+  "armor": "Armor",
+  "toughness": "Armor toughness",
+  "knockback": "Knockback resistance",
+  "durability": "Total durability",
+  "disclaimer": "Unofficial fan tribute, not affiliated with Mojang or Microsoft. “Minecraft” is their trademark. Every texture is generated in code, and the figures are the game's published values."
+}

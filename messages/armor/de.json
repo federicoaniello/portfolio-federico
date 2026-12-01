@@ -1,0 +1,65 @@
+{
+  "title": "Rüstungsschmiede",
+  "viewport_label": "Interaktive 3D-Blockfigur mit der gewählten Rüstung",
+  "hint": "Zum Drehen ziehen",
+  "loading": "Setze Blöcke…",
+  "no_webgl": "Dein Browser unterstützt kein WebGL, daher ist die 3D-Ansicht nicht verfügbar. Die Rüstungsauswahl funktioniert trotzdem.",
+  "pose": "Pose",
+  "poses": {
+    "idle": "Stehen",
+    "walk": "Gehen"
+  },
+  "equipment": "Ausrüstung",
+  "slots": {
+    "head": "Helm",
+    "chest": "Brustplatte",
+    "legs": "Beinschutz",
+    "feet": "Stiefel"
+  },
+  "materials": {
+    "none": "Keine",
+    "leather": "Leder",
+    "chainmail": "Kette",
+    "iron": "Eisen",
+    "gold": "Gold",
+    "diamond": "Diamant",
+    "netherite": "Netherit"
+  },
+  "dye_title": "Lederfarbe",
+  "dyes": {
+    "natural": "Natürlich",
+    "white": "Weiß",
+    "orange": "Orange",
+    "magenta": "Magenta",
+    "lightBlue": "Hellblau",
+    "yellow": "Gelb",
+    "lime": "Hellgrün",
+    "pink": "Rosa",
+    "gray": "Grau",
+    "lightGray": "Hellgrau",
+    "cyan": "Türkis",
+    "purple": "Violett",
+    "blue": "Blau",
+    "brown": "Braun",
+    "green": "Grün",
+    "red": "Rot",
+    "black": "Schwarz"
+  },
+  "presets_title": "Schnell-Sets",
+  "presets": {
+    "diamond": "Ganz Diamant",
+    "netherite": "Netherit",
+    "gold": "Gold",
+    "chainmail": "Kette",
+    "mixed": "Mixed-Set",
+    "random": "Zufall",
+    "none": "Alles ablegen",
+    "reset": "Zurücksetzen"
+  },
+  "stats_title": "Werte",
+  "armor": "Rüstung",
+  "toughness": "Rüstungshärte",
+  "knockback": "Rückstoßresistenz",
+  "durability": "Gesamthaltbarkeit",
+  "disclaimer": "Inoffizielle Fan-Hommage, nicht mit Mojang oder Microsoft verbunden. „Minecraft“ ist deren Marke. Alle Texturen werden per Code erzeugt, die Werte entsprechen den veröffentlichten Spielwerten."
+}

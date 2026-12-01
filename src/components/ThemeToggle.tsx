@@ -1,9 +1,10 @@
 'use client';
 
-import { Moon, Sun } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useTheme } from 'next-themes';
 import { useSyncExternalStore } from 'react';
+import PixelSprite from './ui/PixelSprite';
+import { MOON, SUN, SUN_PALETTE } from './ui/sprites';
 
 const noop = () => () => {};
 
@@ -20,9 +21,10 @@ export function ThemeToggle() {
       onClick={() => setTheme(dark ? 'light' : 'dark')}
       aria-label={t('theme')}
       title={t('theme')}
-      className="grid size-9 place-items-center border border-rule text-ink transition-colors hover:border-ink"
+      className="px-box grid size-10 place-items-center text-px-ink transition-colors hover:border-px-ink"
+      style={{ '--n': '3px' } as React.CSSProperties}
     >
-      {mounted ? dark ? <Sun size={16} strokeWidth={1.6} /> : <Moon size={16} strokeWidth={1.6} /> : null}
+      {mounted ? dark ? <PixelSprite rows={SUN} palette={SUN_PALETTE} scale={2} /> : <PixelSprite rows={MOON} palette={{ m: 'currentColor' }} scale={2} /> : null}
     </button>
   );
 }
